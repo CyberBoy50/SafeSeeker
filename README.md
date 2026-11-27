@@ -140,7 +140,7 @@ secret redaction. It scans only the project's own fixtures in `fixtures/`.
 
 ```bash
 python3 -m unittest test_safeseeker
-# Ran 57 tests — OK
+# Ran 58 tests — OK
 ```
 
 The fixtures are intentionally vulnerable test data (fake secrets only).
