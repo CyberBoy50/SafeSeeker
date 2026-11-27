@@ -1,0 +1,16 @@
+# VULNERABLE GitHub Actions workflow -- test data only.
+name: ci
+on:
+  pull_request_target:   # F-24
+permissions: write-all  # F-25
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4   # F-26
+      - name: greet
+        run: echo "hello ${{ github.event.pull_request.title }}"  # F-27
+      - name: leak
+        run: echo ${{ secrets.MY_TOKEN }}  # F-28
+      - name: install
+        run: curl https://example.com/install.sh | bash  # F-29

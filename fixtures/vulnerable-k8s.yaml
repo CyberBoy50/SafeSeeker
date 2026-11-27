@@ -1,0 +1,25 @@
+# VULNERABLE Kubernetes manifest -- test data only.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: risky
+spec:
+  hostNetwork: true   # F-09
+  hostPID: true       # F-10
+  automountServiceAccountToken: true  # F-17
+  volumes:
+    - name: hostroot
+      hostPath:       # F-15
+        path: /
+  containers:
+    - name: app
+      image: nginx:latest   # F-14
+      securityContext:
+        privileged: true               # F-08
+        runAsNonRoot: false            # F-11
+        allowPrivilegeEscalation: true # F-12
+        capabilities:
+          add: [ALL]                   # F-13
+      env:
+        - name: DB_PASSWORD
+          value: "db-password-12345"   # F-16

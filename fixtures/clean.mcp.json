@@ -1,0 +1,15 @@
+{
+  // CLEAN MCP config -- pinned servers, https only, no secrets.
+  "mcpServers": {
+    "docs": {
+      "command": "npx",
+      "args": ["-y", "some-mcp-server@1.2.3"]
+    },
+    "remote": {
+      "url": "https://mcp.example.com/sse",
+      "env": {
+        "OPENAI_API_KEY": "${OPENAI_API_KEY}"
+      }
+    }
+  }
+}

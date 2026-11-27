@@ -1,0 +1,44 @@
+# Secrets and credentials — never commit these
+.env
+.env.*
+!.env.example
+# Test fixture only: fixtures/.env holds FAKE example secrets (see its header)
+# and test_env_fixture_flagged needs it, so it must be tracked.
+!fixtures/.env
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519
+*credentials*
+*secret*.json
+*.token
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local scan outputs (baselines are yours to keep or commit deliberately)
+*.safeseeker.json
+safeseeker-report-*.json
+safeseeker-report-*.sarif
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
